@@ -1,8 +1,7 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
-import { Task, TaskStatus } from '../../task.model';
-import { TasksService } from '../../tasks.service';
+import { Task, TASKS_STATUS_OPTIONS, TaskStatus } from '../../task.model';
 import { tasksServiceToken } from '../../../../main';
 
 @Component({
@@ -14,7 +13,10 @@ import { tasksServiceToken } from '../../../../main';
 })
 export class TaskItemComponent {
   private tasksService = inject(tasksServiceToken);
+
   task = input.required<Task>();
+
+  tasksStatusOptions = inject(TASKS_STATUS_OPTIONS);
 
   taskStatus = computed(() => {
     switch (this.task().status) {

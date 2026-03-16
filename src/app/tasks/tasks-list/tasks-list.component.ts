@@ -1,8 +1,11 @@
 import { Component, computed, inject, signal } from '@angular/core';
 
 import { TaskItemComponent } from './task-item/task-item.component';
-import { TasksService } from '../tasks.service';
 import { tasksServiceToken } from '../../../main';
+import {
+  TASKS_STATUS_OPTIONS,
+  tasksStatusOptionsProvider,
+} from '../task.model';
 
 @Component({
   selector: 'app-tasks-list',
@@ -10,11 +13,14 @@ import { tasksServiceToken } from '../../../main';
   templateUrl: './tasks-list.component.html',
   styleUrl: './tasks-list.component.css',
   imports: [TaskItemComponent],
+  providers: [tasksStatusOptionsProvider],
 })
 export class TasksListComponent {
   private tasksService = inject(tasksServiceToken);
 
   private selectedFilter = signal<string>('all');
+
+  taskStatusOptions = inject(TASKS_STATUS_OPTIONS);
 
   tasks = computed(() => {
     switch (this.selectedFilter()) {
